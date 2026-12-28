@@ -1,0 +1,11 @@
+# Fichiers hors application (maquettes, démos)
+maquette*.html
+owngym-demo.html
+
+# Assets obsolètes (remplacés par le lecteur 3D TalktoFit)
+assets/gifs/
+assets/exercises/
+
+# Divers
+.DS_Store
+*.log
