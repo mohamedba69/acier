@@ -2,6 +2,10 @@
 maquette*.html
 owngym-demo.html
 
+# Outils de dev (rendu de vignettes 3D)
+thumb.html
+batch.html
+
 # Assets obsolètes (remplacés par le lecteur 3D TalktoFit)
 assets/gifs/
 assets/exercises/

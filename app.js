@@ -763,6 +763,7 @@ function applyExFilter(q) {
   );
   $('ex-results').innerHTML = list.map(e =>
     '<div class="ex-card" onclick="' + (libraryFromSession ? 'addExerciseToSession' : 'viewExercise') + '(\'' + e.id + '\')">' +
+    '<img class="ex-card-img" src="thumbs/' + e.id + '.jpg" alt="' + esc(e.name) + '">' +
     '<div class="ex-card-name">' + esc(e.name) + '</div>' +
     '<div class="ex-card-cat">' + esc(e.cat) + '</div>' +
     '</div>'
