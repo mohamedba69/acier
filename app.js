@@ -730,7 +730,7 @@ function openLibrary(fromSession) {
     '<div class="row"><select id="ex-cat" onchange="applyExFilter($(\'ex-search\').value)"><option value="">Tous les groupes</option>' + filterHtml + '</select></div>' +
     '<div class="equip-label">Équipement disponible</div>' +
     '<div id="equip-filter" class="equip-filter"></div>' +
-    '<div id="ex-results" class="mt12"></div>' +
+    '<div id="ex-results" class="ex-grid mt12"></div>' +
     '<div id="ex-count" class="ex-count"></div>'
   );
   renderEquipFilter();
@@ -762,10 +762,10 @@ function applyExFilter(q) {
     (equipFilter.size === 0 || equipFilter.has(e.eq))
   );
   $('ex-results').innerHTML = list.map(e =>
-    '<div class="list-item" style="cursor:pointer" onclick="' + (libraryFromSession ? 'addExerciseToSession' : 'viewExercise') + '(\'' + e.id + '\')">' +
-    exImg(e.id, e.name) +
-    '<div class="li-main"><div class="li-title">' + esc(e.name) + '</div><div class="li-sub">' + e.cat + ' · ' + e.eq + '</div></div>' +
-    '<div class="li-badge">' + (libraryFromSession ? I.plus : I.back) + '</div></div>'
+    '<div class="ex-card" onclick="' + (libraryFromSession ? 'addExerciseToSession' : 'viewExercise') + '(\'' + e.id + '\')">' +
+    '<div class="ex-card-name">' + esc(e.name) + '</div>' +
+    '<div class="ex-card-cat">' + esc(e.cat) + '</div>' +
+    '</div>'
   ).join('') || '<div class="empty">' + I.dumbbell + '<div>Aucun exercice pour ces filtres.</div></div>';
   $('ex-count').innerHTML = list.length + ' exercice' + (list.length > 1 ? 's' : '');
 }
