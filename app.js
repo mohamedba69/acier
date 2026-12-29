@@ -620,7 +620,7 @@ function renderSession() {
 
   const cards = s.exercises.map((ex, exIdx) =>
     '<div class="exercise-card">' +
-    '<div class="ex-head"><div class="ex-name">' + esc(ex.name) + '</div>' +
+    '<div class="ex-head"><div class="ex-name" style="cursor:pointer" title="Voir l\'animation" onclick="openExerciseDetail(\'' + ex.id + '\')">' + esc(ex.name) + '</div>' +
     '<span class="ex-target">' + ex.sets.length + ' séries</span>' +
     '<button class="iconbtn" onclick="removeSessionExercise(' + exIdx + ')">' + I.x + '</button></div>' +
     ex.sets.map((st, setIdx) =>
@@ -960,20 +960,35 @@ function lineChart(points) {
 
 /* ---------- Minuteur de repos ---------- */
 let restTimerId = null;
+let restDeadline = null;
 function startRest(seconds) {
-  const el = $('rest-timer');
   clearInterval(restTimerId);
-  let left = seconds;
+  restDeadline = Date.now() + seconds * 1000;
+  const el = $('rest-timer');
   el.classList.remove('hidden');
-  el.innerHTML = '<div class="rt-label">Repos</div><div class="rt-time">' + left + 's</div>' +
+  el.innerHTML = '<div class="rt-label">Repos</div><div class="rt-time">' + seconds + 's</div>' +
     '<button class="rt-close" onclick="stopRest()">terminer</button>';
-  restTimerId = setInterval(() => {
-    left--;
-    if (left <= 0) { stopRest(); return; }
-    $('rest-timer').querySelector('.rt-time').textContent = left + 's';
-  }, 1000);
+  tickRest();
+  restTimerId = setInterval(tickRest, 1000);
 }
-function stopRest() { clearInterval(restTimerId); $('rest-timer').classList.add('hidden'); }
+function tickRest() {
+  if (!restDeadline) return;
+  const left = Math.max(0, Math.round((restDeadline - Date.now()) / 1000));
+  const t = $('rest-timer');
+  const timeEl = t ? t.querySelector('.rt-time') : null;
+  if (timeEl) timeEl.textContent = left + 's';
+  if (left <= 0) stopRest();
+}
+function stopRest() {
+  clearInterval(restTimerId);
+  restTimerId = null;
+  restDeadline = null;
+  const el = $('rest-timer');
+  if (el) el.classList.add('hidden');
+}
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden && restDeadline) tickRest();
+});
 
 /* ---------- Écran : Profil ---------- */
 function renderProfile() {
